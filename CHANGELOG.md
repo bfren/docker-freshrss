@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.9] - 2026-12-16
+
+### Security
+
+- Base image updated to `bfren/nginx-php`
+  [10.0.9](https://github.com/bfren/docker-nginx-php/blob/v10.0.9/CHANGELOG.md), which updates nginx to 1.30.9, fixing six
+  vulnerabilities, and fixes a use-after-free in BusyBox `awk` (CVE-2026-38753).
+
 ## [6.0.8] - 2026-12-09
 
 ### Changed
@@ -87,6 +95,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[6.0.9]: https://github.com/bfren/docker-freshrss/compare/v6.0.8...v6.0.9
 [6.0.8]: https://github.com/bfren/docker-freshrss/compare/v6.0.7...v6.0.8
 [6.0.7]: https://github.com/bfren/docker-freshrss/compare/v6.0.6...v6.0.7
 [6.0.6]: https://github.com/bfren/docker-freshrss/compare/v6.0.5...v6.0.6
