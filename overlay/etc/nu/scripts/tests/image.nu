@@ -32,6 +32,14 @@ export def install__fr_actualize_is_executable [] {
     assert ((which fr-actualize | length) > 0) "fr-actualize should be on the PATH"
 }
 
+export def install__php_scripts_run_as_www [] {
+    for x in ["/usr/bin/bf/fr-actualize" "/etc/bf/init.d/32-fr-setup-install.nu"] {
+        let calls = open --raw $x | lines | where $it =~ '\bphp (\$|\./)'
+        assert ($calls | is-not-empty) $"no PHP calls found in ($x)"
+        assert ($calls | all {|c| $c | str contains "^s6-setuidgid www php" }) $"($x) should not run PHP as root"
+    }
+}
+
 
 #======================================================================================================================
 # nginx

@@ -31,13 +31,13 @@ def main [] {
     let fr_db_name = bf env FR_DB_NAME
     let fr_db_prefix = bf env FR_DB_PREFIX
 
-    # use CLI to run automated installation
+    # use CLI to run automated installation - as www, so everything it creates in the data directory belongs to www
     bf write "Using CLI to install FreshRSS."
     cd (bf env FR_SRC)
 
     # ensure all the needed directories are in the data dir
     bf write  " .. preparing data directories"
-    ^php ./cli/prepare.php
+    ^s6-setuidgid www php ./cli/prepare.php
 
     # install default database
     bf write " .. installing database"
@@ -54,17 +54,12 @@ def main [] {
         "--db-prefix" $fr_db_prefix
         "--disable_update" "true"
     ]
-    ^php ./cli/do-install.php ...$args
+    ^s6-setuidgid www php ./cli/do-install.php ...$args
 
     # create user
     bf write " .. creating user account"
-    ^php ./cli/create-user.php --user $fr_user --password $fr_pass
-    ^php ./cli/actualize-user.php --user $fr_user
-
-    # reset permissions
-    cd ..
-    ^sh cli/access-permissions.sh
-    bf ch --owner www:www --recurse (bf env FR_DATA)
+    ^s6-setuidgid www php ./cli/create-user.php --user $fr_user --password $fr_pass
+    ^s6-setuidgid www php ./cli/actualize-user.php --user $fr_user
 
     # setup complete
     bf-freshrss install complete

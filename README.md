@@ -142,7 +142,7 @@ If the installation fails, the container stops - check `docker logs` for the rea
 
 ### Refreshing feeds
 
-Every 15 minutes, cron runs `fr-actualize`, which runs FreshRSS's `actualize_script.php` to fetch new articles for every user. You can run it yourself:
+Every 15 minutes, cron runs `fr-actualize`, which runs FreshRSS's `actualize_script.php` as the `www` user to fetch new articles for every user. You can run it yourself:
 
 ```sh
 docker exec <container> fr-actualize

@@ -6,5 +6,6 @@ bf env load -x
 # Call FreshRSS actualize script.
 def main [] {
     bf write debug "Actualizing FreshRSS feeds."
-    ^php $"(bf env FR_SRC)/app/actualize_script.php"
+    # cron runs this as root, but it parses feeds from the internet and runs extensions
+    ^s6-setuidgid www php $"(bf env FR_SRC)/app/actualize_script.php"
 }
