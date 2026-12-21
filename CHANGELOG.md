@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.10] - 2026-12-21
+
+### Fixed
+
+- The first installation no longer stops the container with `can't open cli/access-permissions.sh`. With a restart policy
+  the container started again and carried on, so you may only have seen this in the logs.
+- Feed updates no longer leave files in `/data` that FreshRSS can't write to. Files already there are corrected when the
+  container starts.
+
+### Security
+
+- Feed updates (`fr-actualize`) and the first installation run as `www` instead of root
+  ([#235](https://github.com/bfren/docker-freshrss/issues/235)). If you use FreshRSS extensions, `www` must be able to
+  read and write any files they use.
+- PHP updated to [8.5.14](https://www.php.net/ChangeLog-8.php#8.5.14), which fixes 15 vulnerabilities. The image moves to
+  Alpine 3.25.
+- Base image updated to `bfren/nginx-php`
+  [10.0.10](https://github.com/bfren/docker-nginx-php/blob/v10.0.10/CHANGELOG.md), which stops anything running as
+  `www`, such as a vulnerable PHP application, from using nginx to become root in the container. It also fixes the
+  hourly clean-up of old PHP sessions, and moves to Nushell 0.118.0.
+
 ## [6.0.9] - 2026-12-16
 
 ### Security
@@ -95,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[6.0.10]: https://github.com/bfren/docker-freshrss/compare/v6.0.9...v6.0.10
 [6.0.9]: https://github.com/bfren/docker-freshrss/compare/v6.0.8...v6.0.9
 [6.0.8]: https://github.com/bfren/docker-freshrss/compare/v6.0.7...v6.0.8
 [6.0.7]: https://github.com/bfren/docker-freshrss/compare/v6.0.6...v6.0.7
