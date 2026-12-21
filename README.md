@@ -87,10 +87,10 @@ Images are published to Docker Hub (`bfren/freshrss`) and Quay.io (`quay.io/bfre
 | `latest`                                   |                             | You always want the newest image           |
 | `MAJOR`                                    | `6`                         | You want updates, but not breaking changes |
 | `MINOR`                                    | `6.0`                       | You want fixes only - **recommended**      |
-| `VERSION`                                  | `6.0.9`                     | You want to pin this image exactly         |
+| `VERSION`                                  | `6.0.10`                    | You want to pin this image exactly         |
 | `freshrssA`, `freshrssA.B`                 | `freshrss1`, `freshrss1.31` | You want to stay on a FreshRSS version     |
 | `freshrssA.B.C`                            | `freshrss1.31.0`            | You want an exact FreshRSS release         |
-| `freshrssA-VERSION`, `freshrssA.B-VERSION` | `freshrss1.31-6.0.9`        | You want to pin both                       |
+| `freshrssA-VERSION`, `freshrssA.B-VERSION` | `freshrss1.31-6.0.10`       | You want to pin both                       |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -142,7 +142,7 @@ If the installation fails, the container stops - check `docker logs` for the rea
 
 ### Refreshing feeds
 
-Every 15 minutes, cron runs `fr-actualize`, which runs FreshRSS's `actualize_script.php` to fetch new articles for every user. You can run it yourself:
+Every 15 minutes, cron runs `fr-actualize`, which runs FreshRSS's `actualize_script.php` as the `www` user to fetch new articles for every user. You can run it yourself:
 
 ```sh
 docker exec <container> fr-actualize
