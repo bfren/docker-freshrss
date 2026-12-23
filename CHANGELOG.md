@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.11] - 2026-12-23
+
+### Changed
+
+- Base image updated to `bfren/nginx-php`
+  [10.0.11](https://github.com/bfren/docker-nginx-php/blob/v10.0.11/CHANGELOG.md), which includes `tzdata`, so setting
+  `BF_TZ` no longer needs network access when the container starts. The nginx and PHP versions are unchanged.
+
 ## [6.0.10] - 2026-12-21
 
 ### Fixed
@@ -116,6 +124,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[6.0.11]: https://github.com/bfren/docker-freshrss/compare/v6.0.10...v6.0.11
 [6.0.10]: https://github.com/bfren/docker-freshrss/compare/v6.0.9...v6.0.10
 [6.0.9]: https://github.com/bfren/docker-freshrss/compare/v6.0.8...v6.0.9
 [6.0.8]: https://github.com/bfren/docker-freshrss/compare/v6.0.7...v6.0.8
