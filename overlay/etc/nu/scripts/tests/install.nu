@@ -32,6 +32,10 @@ export def credentials__not_set__returns_error_naming_documented_variable [] {
 #======================================================================================================================
 
 export def check__after_complete__returns_true [] {
+    # tests run in parallel, so use a separate store - envdir fails if a file is deleted while it is reading the directory
+    $env.BF_ETC = mktemp --directory
+    mkdir $"($env.BF_ETC)/env.d"
+
     # complete stores the flag in the saved environment - start-up scripts load it before calling check
     let result = do --env { complete ; bf env load ; check }
 
