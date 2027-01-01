@@ -182,4 +182,4 @@ Pull a newer tag and recreate the container. FreshRSS's own updater is turned of
 
 ## Copyright
 
-> Copyright (c) 2021-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2021-2027 [bfren](https://bfren.dev) (unless otherwise stated)
